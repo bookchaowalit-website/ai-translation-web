@@ -1,0 +1,46 @@
+# 01 — Business process (As-Is / To-Be)
+
+ai-translation-web (Translation) คือเดโมฝั่ง client สำหรับแปลอังกฤษ/ไทยด้วยพจนานุกรมฝังในโค้ด 8 คำ ใช้โดยผู้เยี่ยมชม portfolio ไม่ใช่ระบบแปลภาษาจริง
+
+Last reviewed: 2026-11-28 · commit `01fd5d1`
+
+## As-Is (จากโค้ดวันนี้)
+
+```mermaid
+flowchart TD
+  OPEN["เปิดหน้าเว็บ"] --> DIR["เลือกทิศทาง EN to TH หรือ TH to EN (โหลดวลีตัวอย่าง)"]
+  DIR --> TYPE["ผู้ใช้พิมพ์ข้อความ (textarea จำกัด 5000 ตัวอักษร)"]
+  TYPE --> TR["translate: ตัดที่ 5000, แยกตามช่องว่าง, ตัดเครื่องหมายวรรคตอนรอบคำ"]
+  TR --> LOOK{"คำอยู่ในพจนานุกรม 8 คำ?"}
+  LOOK -->|"ใช่"| REP["แทนคำ (ไม่สนตัวพิมพ์ใหญ่เล็กฝั่งอังกฤษ) คงวรรคตอนและช่องว่าง"]
+  LOOK -->|"ไม่"| KEEP["คงคำเดิม + ใส่ในรายการ unknown words (live region)"]
+  REP --> OUT["แสดงในช่องเป้าหมาย"]
+  KEEP --> OUT
+  OUT --> SWAP["Swap: สลับทิศทาง และย้ายคำแปลมาเป็นต้นฉบับ"]
+  MCP["POST /api/mcp: translate, get_dictionary"] --> CHK{"text เป็น string และ <= 5000 และ direction ถูก?"}
+  CHK -->|"ไม่"| E400["JSON-RPC error -32602 (HTTP 400)"]
+  CHK -->|"ใช่"| TR
+```
+
+Sources: `app/page.tsx`, `lib/translation.ts`, `app/api/mcp/route.ts`, `PRODUCT.md`
+
+ข้อเท็จจริงจากโค้ด/เอกสาร:
+
+- ไม่มี API แปลภาษา การจัดการไวยากรณ์/ลำดับคำ หรือการเก็บข้อมูล; reload แล้วหาย
+- error ฝั่งเว็บและ server ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`lib/sentry.ts`); `PRODUCT.md` ว่าตั้งบน Vercel แล้ว แต่ใช้ได้เมื่อ deploy ครั้งถัดไป [ต้องยืนยัน]
+- ข้อจำกัดใน `PRODUCT.md` §Known limits: layout 375x667 และ live region ที่ประกาศซ้ำทุกการพิมพ์
+
+## To-Be
+
+ไม่มี To-Be ที่เขียนไว้
+
+## Gap
+
+| ID | As-Is → To-Be | Status | Owner | Evidence |
+|---|---|---|---|---|
+| G1 | Vercel Git link ชี้ repo ชื่อเก่า push `main` จึงไม่ deploy (deploy ด้วย CLI เท่านั้น) → owner เชื่อม Vercel Git กับ repo นี้ | todo | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9) |
+| G2 | ไม่มี To-Be ของกระบวนการ → owner กำหนด (หรือยืนยันว่าแอปนี้คงขอบเขตปัจจุบัน) | decide | owner | ไม่มีใน `PRODUCT.md` / `docs/` |
+
+## Open questions
+
+- production ตามหลัง `main` (ไม่มี Sentry, MCP route แบบ template, ไม่จัดการวรรคตอน) ตาม `PRODUCT.md` [ต้องยืนยัน]

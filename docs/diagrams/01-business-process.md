@@ -8,18 +8,18 @@ Last reviewed: 2026-11-28 · commit `01fd5d1`
 
 ```mermaid
 flowchart TD
-  OPEN["เปิดหน้าเว็บ"] --> DIR["เลือกทิศทาง EN to TH หรือ TH to EN (โหลดวลีตัวอย่าง)"]
-  DIR --> TYPE["ผู้ใช้พิมพ์ข้อความ (textarea จำกัด 5000 ตัวอักษร)"]
-  TYPE --> TR["translate: ตัดที่ 5000, แยกตามช่องว่าง, ตัดเครื่องหมายวรรคตอนรอบคำ"]
+  OPEN["เปิดหน้าเว็บ: ตัวอย่าง EN to TH แปลและแสดงผลทันที"] --> TR
+  DIR["ผู้ใช้เลือกทิศทาง (โหลดวลีตัวอย่าง) / พิมพ์แก้ข้อความ (จำกัด 5000 ตัวอักษร) / กดปุ่มคำศัพท์ / Swap → คำนวณใหม่"] --> TR["translate: ตัดที่ 5000, แยกตามช่องว่าง, ตัดเครื่องหมายวรรคตอนรอบคำ"]
   TR --> LOOK{"คำอยู่ในพจนานุกรม 8 คำ?"}
   LOOK -->|"ใช่"| REP["แทนคำ (ไม่สนตัวพิมพ์ใหญ่เล็กฝั่งอังกฤษ) คงวรรคตอนและช่องว่าง"]
   LOOK -->|"ไม่"| KEEP["คงคำเดิม + ใส่ในรายการ unknown words (live region)"]
   REP --> OUT["แสดงในช่องเป้าหมาย"]
   KEEP --> OUT
   OUT --> SWAP["Swap: สลับทิศทาง และย้ายคำแปลมาเป็นต้นฉบับ"]
-  MCP["POST /api/mcp: translate, get_dictionary"] --> CHK{"text เป็น string และ <= 5000 และ direction ถูก?"}
+  MCP["POST /api/mcp: tools/call + params.name"] --> CHK{"name = translate: text เป็น string และ <= 5000 และ direction ถูก?"}
   CHK -->|"ไม่"| E400["JSON-RPC error -32602 (HTTP 400)"]
-  CHK -->|"ใช่"| TR
+  CHK -->|"ใช่"| RES["ใช้ translate เดียวกัน แล้วคืนคำแปลเป็น JSON-RPC result ให้ผู้เรียก (ไม่ผ่านหน้าเว็บ)"]
+  MCP -->|"name = get_dictionary (ไม่ตรวจ text)"| DICT["คืน entries และ reverse"]
 ```
 
 Sources: `app/page.tsx`, `lib/translation.ts`, `app/api/mcp/route.ts`, `PRODUCT.md`

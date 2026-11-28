@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Noto_Sans_Thai } from "next/font/google";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SOCIAL_CARD } from "@/lib/site";
 import "./globals.css";
 
 // The font variables sit on <html>: the App shell tokens live on :root and read them from there.
@@ -18,7 +18,8 @@ export const metadata: Metadata = {
   creator: "Bookchaowalit",
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  openGraph: { type: "website", title, description, siteName: "Bookchaowalit" },
+  openGraph: { type: "website", title, description, siteName: "Bookchaowalit", ...SOCIAL_CARD.openGraph },
+  twitter: { title, description, ...SOCIAL_CARD.twitter },
   robots: { index: true, follow: true },
 };
 

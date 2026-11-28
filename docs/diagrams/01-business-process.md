@@ -27,7 +27,8 @@ Sources: `app/page.tsx`, `lib/translation.ts`, `app/api/mcp/route.ts`, `PRODUCT.
 ข้อเท็จจริงจากโค้ด/เอกสาร:
 
 - ไม่มี API แปลภาษา การจัดการไวยากรณ์/ลำดับคำ หรือการเก็บข้อมูล; reload แล้วหาย
-- error ฝั่งเว็บและ server ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`lib/sentry.ts`); `PRODUCT.md` ว่าตั้งบน Vercel แล้ว แต่ใช้ได้เมื่อ deploy ครั้งถัดไป [ต้องยืนยัน]
+- error ฝั่งเว็บและ server ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`lib/sentry.ts`); `PRODUCT.md` ว่าตั้งบน Vercel แล้ว [ต้องยืนยัน]
+- deploy: Vercel project `bookchaowalit-translation-frontend` มี Git link ไป GitHub repo นี้ production branch `main` จึง push เข้า `main` แล้ว deploy (ตรวจผ่าน Vercel API 2026-11-28, ดู G1) แยกจาก CI; production ตอนนี้ = `main` HEAD ddaf5c8 ซึ่ง deploy ล่าสุดทำผ่าน Vercel CLI
 - ข้อจำกัดใน `PRODUCT.md` §Known limits: layout 375x667 และ live region ที่ประกาศซ้ำทุกการพิมพ์
 
 ## To-Be
@@ -38,9 +39,9 @@ Sources: `app/page.tsx`, `lib/translation.ts`, `app/api/mcp/route.ts`, `PRODUCT.
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | Vercel Git link ชี้ repo ชื่อเก่า push `main` จึงไม่ deploy (deploy ด้วย CLI เท่านั้น) → owner เชื่อม Vercel Git กับ repo นี้ | todo | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9) |
+| G1 | Vercel Git link ชี้ repo ชื่อเก่า push `main` จึงไม่ deploy (deploy ด้วย CLI เท่านั้น) → owner เชื่อม Vercel Git กับ repo นี้ | done | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9); Vercel API 2026-11-28: project `bookchaowalit-translation-frontend` Git link → `bookchaowalit-website/ai-translation-web`, production branch `main` |
 | G2 | ไม่มี To-Be ของกระบวนการ → owner กำหนด (หรือยืนยันว่าแอปนี้คงขอบเขตปัจจุบัน) | decide | owner | ไม่มีใน `PRODUCT.md` / `docs/` |
 
 ## Open questions
 
-- production ตามหลัง `main` (ไม่มี Sentry, MCP route แบบ template, ไม่จัดการวรรคตอน) ตาม `PRODUCT.md` [ต้องยืนยัน]
+- ไม่มีคำถามค้างเรื่อง production ตามหลัง `main`: production = `main` HEAD ddaf5c8 (ตรวจ 2026-11-28)

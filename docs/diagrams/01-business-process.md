@@ -28,7 +28,7 @@ Sources: `app/page.tsx`, `lib/translation.ts`, `app/api/mcp/route.ts`, `PRODUCT.
 
 - ไม่มี API แปลภาษา การจัดการไวยากรณ์/ลำดับคำ หรือการเก็บข้อมูล; reload แล้วหาย
 - error ฝั่งเว็บและ server ไป Sentry เมื่อมี `NEXT_PUBLIC_SENTRY_DSN` (`lib/sentry.ts`); `PRODUCT.md` ว่าตั้งบน Vercel แล้ว [ต้องยืนยัน]
-- deploy: Vercel project `bookchaowalit-translation-frontend` มี Git link ไป GitHub repo นี้ production branch `main` จึง push เข้า `main` แล้ว deploy (ตรวจผ่าน Vercel API 2026-11-28, ดู G1) แยกจาก CI; production ตอนนี้ = `main` HEAD ddaf5c8 ซึ่ง deploy ล่าสุดทำผ่าน Vercel CLI
+- deploy: Vercel project `bookchaowalit-translation-frontend` มี Git link ไป GitHub repo นี้ production branch `main` จึง push เข้า `main` แล้ว deploy (ตรวจผ่าน Vercel API 2026-11-28, ดู G1) แยกจาก CI; production ตอนนี้ = `main` HEAD ddaf5c8 ซึ่ง deploy ล่าสุดผ่าน Vercel Git
 - ข้อจำกัดใน `PRODUCT.md` §Known limits: layout 375x667 และ live region ที่ประกาศซ้ำทุกการพิมพ์
 
 ## To-Be

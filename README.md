@@ -3,7 +3,7 @@
 A tiny EN/TH language desk: type a phrase and each word found in an 8-word built-in dictionary is swapped for its
 English or Thai pair. Unknown words stay as they are. Dictionary lookup only: no translation API, no model.
 
-Live: https://translation.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://translation.bookchaowalit.com (Git-linked, a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 
